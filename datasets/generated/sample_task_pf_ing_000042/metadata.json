@@ -1,0 +1,15 @@
+{
+  "difficulty": "baseline",
+  "fault_type": "ingestion_failure",
+  "image": {
+    "file": "incident_board.png",
+    "format": "PNG",
+    "height": 2000,
+    "width": 3000
+  },
+  "renderer": "pipeforge.renderer.incident_board.render_incident_board",
+  "scenario_id": "PF-ING-000042",
+  "seed": 42,
+  "task_id": "TASK-PF-ING-000042",
+  "topology": "linear"
+}

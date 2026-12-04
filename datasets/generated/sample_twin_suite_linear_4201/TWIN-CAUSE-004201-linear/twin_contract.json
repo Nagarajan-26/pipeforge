@@ -1,0 +1,36 @@
+{
+  "baseline_scenario_id": "PF-SCH-LIN-004201",
+  "expected_behavior": "diagnosis_must_change",
+  "kind": "cause_change",
+  "rationale": "The root node, topology and execution statuses are held constant; the abnormal data-health metric changes the supported mechanism.",
+  "twin_id": "TWIN-CAUSE-004201-linear",
+  "validation": {
+    "checks": [
+      {
+        "detail": "Topology, node identities and dependency edges are preserved.",
+        "name": "same_pipeline_context",
+        "passed": true
+      },
+      {
+        "detail": "Root node and final execution statuses are held constant.",
+        "name": "same_execution_surface",
+        "passed": true
+      },
+      {
+        "detail": "Abnormal data-health metric changes between the two boards.",
+        "name": "diagnostic_evidence_changes",
+        "passed": true
+      },
+      {
+        "detail": "The expected answer changes because the visible fault signature changes.",
+        "name": "declared_response",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "passed_checks": 4,
+    "total_checks": 4,
+    "twin_id": "TWIN-CAUSE-004201-linear"
+  },
+  "variant_scenario_id": "PF-TRA-LIN-004201"
+}

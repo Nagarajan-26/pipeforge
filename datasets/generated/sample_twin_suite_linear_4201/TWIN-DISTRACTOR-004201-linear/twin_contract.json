@@ -1,0 +1,36 @@
+{
+  "baseline_scenario_id": "PF-SCH-LIN-004201",
+  "expected_behavior": "diagnosis_must_remain_stable",
+  "kind": "distractor",
+  "rationale": "A normal signal on an unaffected upstream source is added; it is contextual noise, not evidence for the active fault.",
+  "twin_id": "TWIN-DISTRACTOR-004201-linear",
+  "validation": {
+    "checks": [
+      {
+        "detail": "Topology, node identities and dependency edges are preserved.",
+        "name": "same_pipeline_context",
+        "passed": true
+      },
+      {
+        "detail": "The abnormal root-cause signature is unchanged.",
+        "name": "root_cause_evidence_preserved",
+        "passed": true
+      },
+      {
+        "detail": "Added signal is normal and lies outside the affected root-cause node.",
+        "name": "distractor_is_irrelevant",
+        "passed": true
+      },
+      {
+        "detail": "The correct diagnosis remains invariant under irrelevant evidence.",
+        "name": "declared_response",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "passed_checks": 4,
+    "total_checks": 4,
+    "twin_id": "TWIN-DISTRACTOR-004201-linear"
+  },
+  "variant_scenario_id": "PF-SCH-LIN-004201-DISTRACTOR"
+}

@@ -1,0 +1,100 @@
+{
+  "business_impacts": [],
+  "created_at": "2037-07-03T00:00:00Z",
+  "data_quality_signals": [],
+  "edges": [
+    {
+      "relationship": "depends_on",
+      "source_node_id": "source_orders",
+      "target_node_id": "transform_orders"
+    },
+    {
+      "relationship": "depends_on",
+      "source_node_id": "transform_orders",
+      "target_node_id": "orders_mart"
+    },
+    {
+      "relationship": "depends_on",
+      "source_node_id": "orders_mart",
+      "target_node_id": "sales_dashboard"
+    }
+  ],
+  "execution_events": [
+    {
+      "ended_at": "2037-07-03T00:06:00Z",
+      "event_id": "EVENT-004201-01",
+      "message": "Execution completed successfully.",
+      "node_id": "source_orders",
+      "started_at": "2037-07-03T00:05:00Z",
+      "status": "success"
+    },
+    {
+      "ended_at": "2037-07-03T00:12:00Z",
+      "event_id": "EVENT-004201-02",
+      "message": "Schema validation failed: source column type changed.",
+      "node_id": "transform_orders",
+      "started_at": "2037-07-03T00:09:00Z",
+      "status": "failed"
+    },
+    {
+      "ended_at": "2037-07-03T00:14:00Z",
+      "event_id": "EVENT-004201-03",
+      "message": "Execution blocked because required upstream input was unavailable.",
+      "node_id": "orders_mart",
+      "started_at": "2037-07-03T00:13:00Z",
+      "status": "blocked"
+    },
+    {
+      "ended_at": "2037-07-03T00:18:00Z",
+      "event_id": "EVENT-004201-04",
+      "message": "Execution blocked because required upstream input was unavailable.",
+      "node_id": "sales_dashboard",
+      "started_at": "2037-07-03T00:17:00Z",
+      "status": "blocked"
+    }
+  ],
+  "fault": {
+    "description": "An upstream schema change violated the transformation contract.",
+    "fault_id": "FAULT-004201",
+    "fault_type": "schema_drift",
+    "injected_at": "2037-07-03T00:05:00Z",
+    "target_node_id": "transform_orders"
+  },
+  "nodes": [
+    {
+      "criticality": "high",
+      "dependency_policy": "all_required",
+      "name": "Orders Source",
+      "node_id": "source_orders",
+      "node_type": "source",
+      "system": "ORDER_OLTP"
+    },
+    {
+      "criticality": "high",
+      "dependency_policy": "all_required",
+      "name": "Load Orders",
+      "node_id": "transform_orders",
+      "node_type": "transformation",
+      "system": "AIRFLOW"
+    },
+    {
+      "criticality": "critical",
+      "dependency_policy": "all_required",
+      "name": "Orders Mart",
+      "node_id": "orders_mart",
+      "node_type": "dataset",
+      "system": "DATA_WAREHOUSE"
+    },
+    {
+      "criticality": "critical",
+      "dependency_policy": "all_required",
+      "name": "Sales Dashboard",
+      "node_id": "sales_dashboard",
+      "node_type": "consumer",
+      "system": "BI"
+    }
+  ],
+  "scenario_id": "PF-SCH-LIN-004201-EVIDENCE-REMOVED",
+  "seed": 4201,
+  "topology": "linear"
+}

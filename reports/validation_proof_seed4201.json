@@ -1,0 +1,50 @@
+{
+  "seed": 4201,
+  "passed": true,
+  "caught_count": 6,
+  "total_mutations": 6,
+  "cases": [
+    {
+      "mutation_id": "MUT-01-TOPOLOGY-MISMATCH",
+      "layer": "scenario_structure",
+      "defect_injected": "Declared BRANCHING topology on a LINEAR DAG.",
+      "detected": true,
+      "validator_output": "scenario_structure: branching topology must contain a node with multiple downstream edges"
+    },
+    {
+      "mutation_id": "MUT-02-WRONG-EXECUTION-STATUS",
+      "layer": "execution_consistency",
+      "defect_injected": "Set blocked downstream orders_mart to SUCCESS.",
+      "detected": true,
+      "validator_output": "execution_consistency: node orders_mart status is success; expected blocked"
+    },
+    {
+      "mutation_id": "MUT-03-CHRONOLOGY-VIOLATION",
+      "layer": "execution_consistency",
+      "defect_injected": "Downstream transform_orders starts before upstream completes.",
+      "detected": true,
+      "validator_output": "execution_consistency: downstream event transform_orders starts before upstream source_orders finishes"
+    },
+    {
+      "mutation_id": "MUT-04-NONFINITE-SIGNAL",
+      "layer": "scenario_structure",
+      "defect_injected": "Injected NaN observed_value into data-quality signal.",
+      "detected": true,
+      "validator_output": "scenario_structure: signal SIGNAL-004201-01 has a non-finite value"
+    },
+    {
+      "mutation_id": "MUT-05-UNANSWERABLE-BOARD",
+      "layer": "visual_answerability",
+      "defect_injected": "Stripped decisive signals & impacts while keeping baseline questions.",
+      "detected": true,
+      "validator_output": "Failed visual checks: failure_mechanism_visually_supported, consumer_impacts_visible"
+    },
+    {
+      "mutation_id": "MUT-06-NODE-BOX-COLLISION",
+      "layer": "renderer_geometry",
+      "defect_injected": "Forced all node cards onto overlapping coordinates (0.5, 0.5).",
+      "detected": true,
+      "validator_output": "Out-of-bounds=[]; overlaps=[('orders_mart', 'sales_dashboard'), ('orders_mart', 'source_orders'), ('orders_mart', 'transform_orders'), ('sales_dashboard', 'source_orders'), ('sales_dashboard', 'transform_orders'), ('source_orders', 'transform_orders')]."
+    }
+  ]
+}

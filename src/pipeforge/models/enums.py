@@ -14,6 +14,17 @@ class NodeType(StrEnum):
     CONSUMER = "consumer"
 
 
+class DependencyPolicy(StrEnum):
+    """How a node behaves when one or more upstream inputs are unavailable."""
+
+    ALL_REQUIRED = "all_required"
+    ANY_AVAILABLE = "any_available"
+
+
+class DependencyRelationship(StrEnum):
+    DEPENDS_ON = "depends_on"
+
+
 class FaultType(StrEnum):
     INGESTION_FAILURE = "ingestion_failure"
     SCHEMA_DRIFT = "schema_drift"
@@ -23,6 +34,7 @@ class FaultType(StrEnum):
 
 class EventStatus(StrEnum):
     SUCCESS = "success"
+    PARTIAL = "partial"
     FAILED = "failed"
     BLOCKED = "blocked"
     RUNNING = "running"

@@ -1,0 +1,62 @@
+{
+  "questions": [
+    {
+      "answer_type": "node_id",
+      "answerability": "timeline_status_and_topology",
+      "capability": "root_cause_identification",
+      "evidence_panel": "execution_timeline",
+      "evidence_refs": [
+        "source_orders"
+      ],
+      "question": "Which pipeline node is the earliest failed or partial node in the execution timeline?",
+      "question_id": "Q_ROOT_CAUSE"
+    },
+    {
+      "answer_type": "fault_type",
+      "answerability": "abnormal_metric_signature",
+      "capability": "fault_signature_discrimination",
+      "evidence_panel": "data_health",
+      "evidence_refs": [
+        "SIGNAL-000042-01"
+      ],
+      "question": "Which fault mechanism is best supported by the abnormal data-health evidence on the earliest failed or partial node?",
+      "question_id": "Q_FAILURE_MECHANISM"
+    },
+    {
+      "answer_type": "node_id_list",
+      "answerability": "directed_reachability",
+      "capability": "dependency_impact_analysis",
+      "evidence_panel": "pipeline_topology",
+      "evidence_refs": [
+        "source_orders",
+        "transform_orders",
+        "orders_mart",
+        "sales_dashboard"
+      ],
+      "question": "Which pipeline nodes are affected by the incident, including the root-cause node?",
+      "question_id": "Q_AFFECTED_NODES"
+    },
+    {
+      "answer_type": "status",
+      "answerability": "timeline_status",
+      "capability": "operational_state_extraction",
+      "evidence_panel": "execution_timeline",
+      "evidence_refs": [
+        "source_orders"
+      ],
+      "question": "What is the final execution status of the root-cause node?",
+      "question_id": "Q_EXECUTION_STATUS"
+    },
+    {
+      "answer_type": "node_id_list",
+      "answerability": "consumer_impact_rows",
+      "capability": "business_impact_analysis",
+      "evidence_panel": "business_impact",
+      "evidence_refs": [
+        "sales_dashboard"
+      ],
+      "question": "Which downstream consumer nodes are impacted?",
+      "question_id": "Q_IMPACTED_CONSUMERS"
+    }
+  ]
+}

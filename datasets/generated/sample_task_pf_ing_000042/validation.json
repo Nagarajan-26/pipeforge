@@ -1,0 +1,107 @@
+{
+  "artifact_checks": [
+    {
+      "name": "image_exists",
+      "passed": true
+    },
+    {
+      "name": "image_is_png",
+      "passed": true
+    },
+    {
+      "name": "image_dimensions",
+      "passed": true
+    },
+    {
+      "name": "question_evidence_panels_exist",
+      "passed": true
+    },
+    {
+      "name": "visual_answerability_contract",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scenario_validation": {
+    "checks": [
+      {
+        "details": "4 nodes, 3 edges; graph is a valid DAG",
+        "name": "scenario_structure",
+        "passed": true
+      },
+      {
+        "details": "one final event per node; statuses and dependency ordering are consistent",
+        "name": "execution_consistency",
+        "passed": true
+      },
+      {
+        "details": "2 signals inspected; 2 abnormal signals on affected nodes",
+        "name": "signal_integrity",
+        "passed": true
+      },
+      {
+        "details": "all declared business impacts target causally affected consumers",
+        "name": "business_impact_consistency",
+        "passed": true
+      },
+      {
+        "details": "oracle answers match independently recomputed graph and signal facts",
+        "name": "oracle_consistency",
+        "passed": true
+      }
+    ],
+    "issues": [],
+    "passed": true,
+    "passed_checks": 5,
+    "scenario_id": "PF-ING-000042",
+    "total_checks": 5
+  },
+  "visual_answerability": {
+    "checks": [
+      {
+        "details": "The expected five baseline reasoning questions are present.",
+        "name": "question_set_complete",
+        "passed": true
+      },
+      {
+        "details": "Root-cause node and its final status are represented in the timeline.",
+        "name": "root_cause_visible_in_timeline",
+        "passed": true
+      },
+      {
+        "details": "Exactly one fault-specific abnormal metric is visible on the root node.",
+        "name": "failure_mechanism_visually_supported",
+        "passed": true
+      },
+      {
+        "details": "Affected-node answers refer to visible nodes in the rendered dependency graph.",
+        "name": "affected_nodes_grounded_in_topology",
+        "passed": true
+      },
+      {
+        "details": "Execution-status answer references the root node shown in the timeline.",
+        "name": "execution_status_grounded",
+        "passed": true
+      },
+      {
+        "details": "Every impacted-consumer answer is represented in the business-impact panel.",
+        "name": "consumer_impacts_visible",
+        "passed": true
+      },
+      {
+        "details": "Verified 4 node boxes within [0,1]^2 with zero overlaps.",
+        "name": "topology_boxes_non_overlapping",
+        "passed": true
+      }
+    ],
+    "geometry": {
+      "details": "Verified 4 node boxes within [0,1]^2 with zero overlaps.",
+      "node_count": 4,
+      "out_of_bounds": [],
+      "overlaps": [],
+      "passed": true
+    },
+    "passed": true,
+    "verification_boundary": "Deterministic renderer-content and bounding-box geometry contracts checked; external OCR evaluation is not performed."
+  }
+}

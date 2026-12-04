@@ -1,0 +1,36 @@
+{
+  "baseline_scenario_id": "PF-SCH-LIN-004201",
+  "expected_behavior": "abstain_insufficient_evidence",
+  "kind": "evidence_removal",
+  "rationale": "The failed node and downstream symptoms remain, but the visual signature needed to distinguish schema drift from execution failure is absent.",
+  "twin_id": "TWIN-REMOVE-004201-linear",
+  "validation": {
+    "checks": [
+      {
+        "detail": "Topology, node identities and dependency edges are preserved.",
+        "name": "same_pipeline_context",
+        "passed": true
+      },
+      {
+        "detail": "Failure location and execution symptoms remain unchanged.",
+        "name": "execution_symptoms_preserved",
+        "passed": true
+      },
+      {
+        "detail": "Root-cause diagnostic signals and impact annotations are absent.",
+        "name": "decisive_evidence_removed",
+        "passed": true
+      },
+      {
+        "detail": "The correct response is abstention, not a guessed mechanism.",
+        "name": "declared_response",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "passed_checks": 4,
+    "total_checks": 4,
+    "twin_id": "TWIN-REMOVE-004201-linear"
+  },
+  "variant_scenario_id": "PF-SCH-LIN-004201-EVIDENCE-REMOVED"
+}

@@ -1,0 +1,250 @@
+{
+  "seed": 4201,
+  "total_combinations": 12,
+  "all_valid": true,
+  "combinations": [
+    {
+      "file": "ingestion_failure_linear.png",
+      "scenario_id": "PF-ING-004201",
+      "seed": 4201,
+      "fault_type": "ingestion_failure",
+      "topology": "linear",
+      "root_cause_node_id": "source_orders",
+      "affected_node_count": 4,
+      "impacted_consumers": [
+        "sales_dashboard"
+      ],
+      "signal_count": 2,
+      "impact_count": 2,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "ingestion_failure_branching.png",
+      "scenario_id": "PF-ING-BRA-004201",
+      "seed": 4201,
+      "fault_type": "ingestion_failure",
+      "topology": "branching",
+      "root_cause_node_id": "source_orders",
+      "affected_node_count": 6,
+      "impacted_consumers": [
+        "finance_dashboard",
+        "sales_dashboard"
+      ],
+      "signal_count": 2,
+      "impact_count": 4,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "ingestion_failure_multi_source_convergence.png",
+      "scenario_id": "PF-ING-MUL-004201",
+      "seed": 4201,
+      "fault_type": "ingestion_failure",
+      "topology": "multi_source_convergence",
+      "root_cause_node_id": "source_orders",
+      "affected_node_count": 4,
+      "impacted_consumers": [
+        "customer_360_dashboard"
+      ],
+      "signal_count": 2,
+      "impact_count": 2,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "schema_drift_linear.png",
+      "scenario_id": "PF-SCH-LIN-004201",
+      "seed": 4201,
+      "fault_type": "schema_drift",
+      "topology": "linear",
+      "root_cause_node_id": "transform_orders",
+      "affected_node_count": 3,
+      "impacted_consumers": [
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "schema_drift_branching.png",
+      "scenario_id": "PF-SCH-BRA-004201",
+      "seed": 4201,
+      "fault_type": "schema_drift",
+      "topology": "branching",
+      "root_cause_node_id": "transform_orders",
+      "affected_node_count": 5,
+      "impacted_consumers": [
+        "finance_dashboard",
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 2,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "schema_drift_multi_source_convergence.png",
+      "scenario_id": "PF-SCH-MUL-004201",
+      "seed": 4201,
+      "fault_type": "schema_drift",
+      "topology": "multi_source_convergence",
+      "root_cause_node_id": "transform_customer_orders",
+      "affected_node_count": 3,
+      "impacted_consumers": [
+        "customer_360_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "transformation_failure_linear.png",
+      "scenario_id": "PF-TRA-LIN-004201",
+      "seed": 4201,
+      "fault_type": "transformation_failure",
+      "topology": "linear",
+      "root_cause_node_id": "transform_orders",
+      "affected_node_count": 3,
+      "impacted_consumers": [
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "transformation_failure_branching.png",
+      "scenario_id": "PF-TRA-BRA-004201",
+      "seed": 4201,
+      "fault_type": "transformation_failure",
+      "topology": "branching",
+      "root_cause_node_id": "transform_orders",
+      "affected_node_count": 5,
+      "impacted_consumers": [
+        "finance_dashboard",
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 2,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "transformation_failure_multi_source_convergence.png",
+      "scenario_id": "PF-TRA-MUL-004201",
+      "seed": 4201,
+      "fault_type": "transformation_failure",
+      "topology": "multi_source_convergence",
+      "root_cause_node_id": "transform_customer_orders",
+      "affected_node_count": 3,
+      "impacted_consumers": [
+        "customer_360_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "data_quality_anomaly_linear.png",
+      "scenario_id": "PF-DAT-LIN-004201",
+      "seed": 4201,
+      "fault_type": "data_quality_anomaly",
+      "topology": "linear",
+      "root_cause_node_id": "orders_mart",
+      "affected_node_count": 2,
+      "impacted_consumers": [
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "data_quality_anomaly_branching.png",
+      "scenario_id": "PF-DAT-BRA-004201",
+      "seed": 4201,
+      "fault_type": "data_quality_anomaly",
+      "topology": "branching",
+      "root_cause_node_id": "sales_mart",
+      "affected_node_count": 2,
+      "impacted_consumers": [
+        "sales_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    },
+    {
+      "file": "data_quality_anomaly_multi_source_convergence.png",
+      "scenario_id": "PF-DAT-MUL-004201",
+      "seed": 4201,
+      "fault_type": "data_quality_anomaly",
+      "topology": "multi_source_convergence",
+      "root_cause_node_id": "customer_orders_mart",
+      "affected_node_count": 2,
+      "impacted_consumers": [
+        "customer_360_dashboard"
+      ],
+      "signal_count": 1,
+      "impact_count": 1,
+      "image_dimensions": [
+        3300,
+        2200
+      ],
+      "scenario_validation_passed": true,
+      "visual_answerability_passed": true
+    }
+  ]
+}

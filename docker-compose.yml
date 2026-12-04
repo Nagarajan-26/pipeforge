@@ -1,0 +1,17 @@
+services:
+  studio:
+    build: .
+    image: pipeforge-pipesight:latest
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+
+  verify:
+    build: .
+    image: pipeforge-pipesight:latest
+    command:
+      - sh
+      - -c
+      - "ruff check . app scripts && pytest -q && python scripts/run_benchmark.py --seed 4201 && python scripts/build_submission_bundle.py"

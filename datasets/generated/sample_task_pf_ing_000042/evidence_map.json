@@ -1,0 +1,116 @@
+{
+  "business_impact": {
+    "visible_consumer_node_ids": [
+      "sales_dashboard"
+    ],
+    "visible_impact_ids": [
+      "IMPACT-000042-01",
+      "IMPACT-000042-02"
+    ]
+  },
+  "data_health": {
+    "visible_node_ids": [
+      "source_orders",
+      "orders_mart"
+    ],
+    "visible_signal_ids": [
+      "SIGNAL-000042-01",
+      "SIGNAL-000042-02"
+    ]
+  },
+  "execution_timeline": {
+    "visible_event_ids": [
+      "EVENT-000042-01",
+      "EVENT-000042-02",
+      "EVENT-000042-03",
+      "EVENT-000042-04"
+    ],
+    "visible_node_ids": [
+      "source_orders",
+      "transform_orders",
+      "orders_mart",
+      "sales_dashboard"
+    ]
+  },
+  "pipeline_topology": {
+    "visible_edge_pairs": [
+      [
+        "source_orders",
+        "transform_orders"
+      ],
+      [
+        "transform_orders",
+        "orders_mart"
+      ],
+      [
+        "orders_mart",
+        "sales_dashboard"
+      ]
+    ],
+    "visible_node_ids": [
+      "source_orders",
+      "transform_orders",
+      "orders_mart",
+      "sales_dashboard"
+    ]
+  },
+  "visual_manifest": {
+    "business_impact": {
+      "consumer_node_ids": [
+        "sales_dashboard"
+      ],
+      "impact_ids": [
+        "IMPACT-000042-01",
+        "IMPACT-000042-02"
+      ]
+    },
+    "data_health": {
+      "abnormal_root_signal_ids": [
+        "SIGNAL-000042-01"
+      ],
+      "root_abnormal_metrics": [
+        "row_count"
+      ],
+      "signal_ids": [
+        "SIGNAL-000042-01",
+        "SIGNAL-000042-02"
+      ]
+    },
+    "execution_timeline": {
+      "node_status": {
+        "orders_mart": "blocked",
+        "sales_dashboard": "blocked",
+        "source_orders": "failed",
+        "transform_orders": "blocked"
+      },
+      "ordered_node_ids": [
+        "source_orders",
+        "transform_orders",
+        "orders_mart",
+        "sales_dashboard"
+      ]
+    },
+    "pipeline_topology": {
+      "edge_pairs": [
+        [
+          "source_orders",
+          "transform_orders"
+        ],
+        [
+          "transform_orders",
+          "orders_mart"
+        ],
+        [
+          "orders_mart",
+          "sales_dashboard"
+        ]
+      ],
+      "node_ids": [
+        "source_orders",
+        "transform_orders",
+        "orders_mart",
+        "sales_dashboard"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "affected_node_ids": [
+    "source_orders",
+    "transform_orders",
+    "orders_mart",
+    "sales_dashboard"
+  ],
+  "business_impact_types": [
+    "incomplete_data",
+    "stale_data"
+  ],
+  "evidence_signal_ids": [
+    "SIGNAL-000042-01",
+    "SIGNAL-000042-02"
+  ],
+  "fault_type": "ingestion_failure",
+  "impacted_consumers": [
+    "sales_dashboard"
+  ],
+  "root_cause_node_id": "source_orders",
+  "scenario_id": "PF-ING-000042"
+}

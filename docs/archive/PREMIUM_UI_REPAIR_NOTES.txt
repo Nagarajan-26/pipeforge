@@ -1,0 +1,15 @@
+PipeSight Ops — Premium UI repair
+
+Apply this ZIP at the root of your existing PipeForge repository. It contains only targeted replacements:
+- app/streamlit_app.py
+- src/pipeforge/renderer/incident_board.py
+- assets/pipesight-mark.svg
+
+The Streamlit app has been reformatted into conventional Python blocks and long inline markup has been split into readable sections. The renderer has two long source lines wrapped. No benchmark domain logic was intentionally changed.
+
+Verification performed in the build environment:
+- Python compilation: passed for both changed Python files.
+- pytest: 104 passed.
+- Generated preview: pipesight_premium_repaired_preview.png
+
+Ruff could not be executed in the build environment because the Ruff executable was unavailable and network access prevented installation. The source was manually reviewed for the reported formatting issues, but this package is not represented as Ruff-certified. Please run `ruff check .` in the project environment.

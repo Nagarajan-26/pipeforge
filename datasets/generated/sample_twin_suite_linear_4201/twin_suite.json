@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "directory": "D:\\SpendRule\\innodata\\PipeForge\\datasets\\generated\\sample_twin_suite_linear_4201\\TWIN-CAUSE-004201-linear",
+      "expected_behavior": "diagnosis_must_change",
+      "twin_id": "TWIN-CAUSE-004201-linear"
+    },
+    {
+      "directory": "D:\\SpendRule\\innodata\\PipeForge\\datasets\\generated\\sample_twin_suite_linear_4201\\TWIN-REMOVE-004201-linear",
+      "expected_behavior": "abstain_insufficient_evidence",
+      "twin_id": "TWIN-REMOVE-004201-linear"
+    },
+    {
+      "directory": "D:\\SpendRule\\innodata\\PipeForge\\datasets\\generated\\sample_twin_suite_linear_4201\\TWIN-DISTRACTOR-004201-linear",
+      "expected_behavior": "diagnosis_must_remain_stable",
+      "twin_id": "TWIN-DISTRACTOR-004201-linear"
+    }
+  ],
+  "suite_validation": {
+    "case_reports": [
+      {
+        "checks": [
+          {
+            "detail": "Topology, node identities and dependency edges are preserved.",
+            "name": "same_pipeline_context",
+            "passed": true
+          },
+          {
+            "detail": "Root node and final execution statuses are held constant.",
+            "name": "same_execution_surface",
+            "passed": true
+          },
+          {
+            "detail": "Abnormal data-health metric changes between the two boards.",
+            "name": "diagnostic_evidence_changes",
+            "passed": true
+          },
+          {
+            "detail": "The expected answer changes because the visible fault signature changes.",
+            "name": "declared_response",
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "passed_checks": 4,
+        "total_checks": 4,
+        "twin_id": "TWIN-CAUSE-004201-linear"
+      },
+      {
+        "checks": [
+          {
+            "detail": "Topology, node identities and dependency edges are preserved.",
+            "name": "same_pipeline_context",
+            "passed": true
+          },
+          {
+            "detail": "Failure location and execution symptoms remain unchanged.",
+            "name": "execution_symptoms_preserved",
+            "passed": true
+          },
+          {
+            "detail": "Root-cause diagnostic signals and impact annotations are absent.",
+            "name": "decisive_evidence_removed",
+            "passed": true
+          },
+          {
+            "detail": "The correct response is abstention, not a guessed mechanism.",
+            "name": "declared_response",
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "passed_checks": 4,
+        "total_checks": 4,
+        "twin_id": "TWIN-REMOVE-004201-linear"
+      },
+      {
+        "checks": [
+          {
+            "detail": "Topology, node identities and dependency edges are preserved.",
+            "name": "same_pipeline_context",
+            "passed": true
+          },
+          {
+            "detail": "The abnormal root-cause signature is unchanged.",
+            "name": "root_cause_evidence_preserved",
+            "passed": true
+          },
+          {
+            "detail": "Added signal is normal and lies outside the affected root-cause node.",
+            "name": "distractor_is_irrelevant",
+            "passed": true
+          },
+          {
+            "detail": "The correct diagnosis remains invariant under irrelevant evidence.",
+            "name": "declared_response",
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "passed_checks": 4,
+        "total_checks": 4,
+        "twin_id": "TWIN-DISTRACTOR-004201-linear"
+      }
+    ],
+    "observed_kinds": [
+      "cause_change",
+      "distractor",
+      "evidence_removal"
+    ],
+    "passed": true,
+    "required_kinds": [
+      "cause_change",
+      "distractor",
+      "evidence_removal"
+    ]
+  },
+  "verification_boundary": "Twin semantics are checked against structured scenario facts. Rendered PNGs are deterministic; OCR/human legibility is not certified."
+}

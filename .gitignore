@@ -9,8 +9,12 @@ htmlcov/
 .streamlit/secrets.toml
 datasets/generated/*
 !datasets/generated/.gitkeep
+!datasets/generated/sample_task_pf_ing_000042/
+!datasets/generated/sample_twin_suite_linear_4201/
 reports/*
 !reports/.gitkeep
+!reports/*.md
+!reports/*.json
 .DS_Store
 Thumbs.db
 

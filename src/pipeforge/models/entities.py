@@ -9,6 +9,8 @@ from pydantic import (
 )
 
 from pipeforge.models.enums import (
+    DependencyPolicy,
+    DependencyRelationship,
     EventStatus,
     FaultType,
     ImpactType,
@@ -37,12 +39,15 @@ class PipelineNode(DomainModel):
     node_type: NodeType
     system: NonEmpty
     criticality: Severity = Severity.MEDIUM
+    dependency_policy: DependencyPolicy = DependencyPolicy.ALL_REQUIRED
 
 
 class PipelineEdge(DomainModel):
+    """Directed edge: source_node_id is an input to target_node_id."""
+
     source_node_id: NonEmpty
     target_node_id: NonEmpty
-    relationship: NonEmpty = "depends_on"
+    relationship: DependencyRelationship = DependencyRelationship.DEPENDS_ON
 
 
 class FaultInjection(DomainModel):
@@ -77,7 +82,7 @@ class ExecutionEvent(DomainModel):
 
     @field_validator("ended_at")
     @classmethod
-    def end_must_not_precede_start(cls, value: datetime | None, info) -> datetime | None:
+    def end_must_not_precede_start(cls, value, info):
         started_at = info.data.get("started_at")
         if value is not None and started_at is not None and value < started_at:
             raise ValueError("ended_at cannot precede started_at")
