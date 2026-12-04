@@ -37,8 +37,9 @@ def test_streamlit_workbench_views_and_model_evaluator_separation():
     at.run()
     assert not at.exception
 
-    # Switch across all 8 workspace views cleanly and check hover markers
+    # Switch across all 8 workspace views cleanly and check hover markers + dynamic logo
     assert any("ps-tip" in h.body for h in at.html)
+    assert any("data:image/svg+xml;base64," in h.body for h in at.html)
     for nav_key in [
         "nav_model_task",
         "nav_evaluator",

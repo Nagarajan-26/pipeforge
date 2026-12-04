@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import io
 import json
 import random
@@ -130,6 +131,33 @@ html, body, [class*="css"] {{
 @keyframes psFloatIn {{
   0% {{ opacity: 0; transform: translateY(8px); }}
   100% {{ opacity: 1; transform: translateY(0); }}
+}}
+
+@keyframes psLogoPulse {{
+  0%, 100% {{
+    box-shadow: 0 0 0 1px rgba(25, 167, 161, 0.55), 0 4px 14px rgba(16, 29, 50, 0.35);
+    transform: translateY(0);
+  }}
+  50% {{
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 6px 20px rgba(25, 167, 161, 0.45);
+    transform: translateY(-1px);
+  }}
+}}
+
+.ps-logo-frame {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: psLogoPulse 2.8s ease-in-out infinite;
+}}
+
+.ps-logo-img {{
+  display: block;
+  width: 100%;
+  height: 100%;
 }}
 
 @keyframes psPulseDot {{
@@ -786,16 +814,12 @@ def _tip_html(text: str, *, align_right: bool = False) -> str:
 
 
 def _dynamic_logo_svg(size: int = 44, uid: str = "main") -> str:
-    """Dynamic Navy/Teal pipeline-to-sight logo with live telemetry orbit and flowing packets."""
+    """Dynamic Navy/Teal telemetry logo encoded as base64 SVG <img> for Streamlit 1.67."""
     bg_id = f"psBg_{uid}"
     lens_id = f"psLens_{uid}"
-    p_top = f"psFlowTop_{uid}"
-    p_bot = f"psFlowBot_{uid}"
-    p_out = f"psFlowOut_{uid}"
-    return (
+    svg = (
         f'<svg width="{size}" height="{size}" viewBox="0 0 64 64" '
-        f'xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;" '
-        f'role="img" aria-label="PipeSight Ops dynamic telemetry mark">'
+        'xmlns="http://www.w3.org/2000/svg">'
         "<defs>"
         f'<linearGradient id="{bg_id}" x1="0" y1="0" x2="1" y2="1">'
         f'<stop offset="0%" stop-color="{BRAND["navy"]}"/>'
@@ -808,45 +832,47 @@ def _dynamic_logo_svg(size: int = 44, uid: str = "main") -> str:
         "</linearGradient>"
         "</defs>"
         f'<rect x="2" y="2" width="60" height="60" rx="14" fill="url(#{bg_id})" '
-        f'stroke="{BRAND["teal"]}" stroke-width="2" stroke-opacity="0.88"/>'
-        # Subtle outer telemetry sweep ring
+        f'stroke="{BRAND["teal"]}" stroke-width="2" stroke-opacity="0.9"/>'
         f'<circle cx="32" cy="32" r="25.5" fill="none" stroke="{BRAND["teal"]}" '
-        'stroke-width="1.25" stroke-dasharray="14 8 4 8" opacity="0.52">'
+        'stroke-width="1.35" stroke-dasharray="14 8 4 8" opacity="0.58">'
         '<animateTransform attributeName="transform" type="rotate" '
-        'from="0 32 32" to="360 32 32" dur="12s" repeatCount="indefinite"/>'
+        'from="0 32 32" to="360 32 32" dur="10s" repeatCount="indefinite"/>'
         "</circle>"
-        # Pipeline connector paths (2 converging inputs -> 1 output)
-        f'<path id="{p_top}" d="M13 21 L23 32" fill="none" stroke="#38BDF8" '
-        'stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>'
-        f'<path id="{p_bot}" d="M13 43 L23 32" fill="none" stroke="{BRAND["teal"]}" '
-        'stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>'
-        f'<path id="{p_out}" d="M41 32 L51 32" fill="none" stroke="#4ADE80" '
-        'stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>'
-        # Source & sink micro-nodes
+        '<path d="M13 21 L23 32" fill="none" stroke="#38BDF8" '
+        'stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>'
+        f'<path d="M13 43 L23 32" fill="none" stroke="{BRAND["teal"]}" '
+        'stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>'
+        '<path d="M41 32 L51 32" fill="none" stroke="#4ADE80" '
+        'stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>'
         '<circle cx="13" cy="21" r="3.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1"/>'
         f'<circle cx="13" cy="43" r="3.4" fill="{BRAND["teal"]}" '
         'stroke="#0F172A" stroke-width="1"/>'
         '<circle cx="51" cy="32" r="3.6" fill="#4ADE80" stroke="#0F172A" stroke-width="1"/>'
-        # Travelling telemetry packets along pipeline paths
-        '<circle r="2.2" fill="#E0F7FA">'
-        f'<animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#{p_top}"/>'
-        "</animateMotion></circle>"
-        '<circle r="2.2" fill="#A7F3D0">'
-        f'<animateMotion dur="2.2s" begin="0.55s" repeatCount="indefinite">'
-        f'<mpath href="#{p_bot}"/></animateMotion></circle>'
-        '<circle r="2.3" fill="#FFFFFF">'
-        f'<animateMotion dur="1.7s" begin="0.2s" repeatCount="indefinite">'
-        f'<mpath href="#{p_out}"/></animateMotion></circle>'
-        # Central Sight Diamond & pulsing core eye
+        '<circle r="2.3" fill="#E0F7FA">'
+        '<animateMotion dur="2.0s" path="M13 21 L23 32" repeatCount="indefinite"/>'
+        "</circle>"
+        '<circle r="2.3" fill="#A7F3D0">'
+        '<animateMotion dur="2.0s" begin="0.5s" path="M13 43 L23 32" repeatCount="indefinite"/>'
+        "</circle>"
+        '<circle r="2.4" fill="#FFFFFF">'
+        '<animateMotion dur="1.6s" begin="0.2s" path="M41 32 L51 32" repeatCount="indefinite"/>'
+        "</circle>"
         f'<path d="M32 13 L46 32 L32 51 L18 32 Z" fill="url(#{lens_id})" '
         'stroke="#E9EFF6" stroke-width="1.3"/>'
         '<path d="M32 21 L39 32 L32 43 L25 32 Z" fill="#F8FBFE"/>'
         f'<circle cx="32" cy="32" r="4.2" fill="{BRAND["navy"]}">'
-        '<animate attributeName="r" values="3.4;4.9;3.4" dur="2.0s" repeatCount="indefinite"/>'
-        '<animate attributeName="opacity" values="1;0.7;1" dur="2.0s" repeatCount="indefinite"/>'
+        '<animate attributeName="r" values="3.3;5.0;3.3" dur="1.8s" repeatCount="indefinite"/>'
+        '<animate attributeName="opacity" values="1;0.65;1" dur="1.8s" repeatCount="indefinite"/>'
         "</circle>"
         '<circle cx="33.3" cy="30.7" r="1.2" fill="#38BDF8"/>'
         "</svg>"
+    )
+    b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return (
+        f'<span class="ps-logo-frame" style="width:{size}px;height:{size}px;">'
+        f'<img class="ps-logo-img" src="data:image/svg+xml;base64,{b64}" '
+        f'width="{size}" height="{size}" alt="PipeSight Ops dynamic telemetry mark"/>'
+        "</span>"
     )
 
 
